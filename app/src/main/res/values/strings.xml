@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Safe Search Guard</string>
+    <string name="accessibility_service_description">Monitors browser URLs and search queries to block adult websites across all browsers and accounts.</string>
+    <string name="device_admin_description">Protects Safe Search Guard from unauthorized uninstallation without owner approval.</string>
+</resources>
