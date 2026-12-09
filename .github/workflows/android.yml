@@ -24,9 +24,9 @@ jobs:
 
       - name: Build Debug APK
         env:
-          JAVA_OPTS: ""
-          GRADLE_OPTS: ""
-        run: ./gradlew assembleDebug
+          JAVA_OPTS: "-Xmx1536m"
+          GRADLE_OPTS: "-Dorg.gradle.daemon=false -Xmx1536m"
+        run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
