@@ -25,7 +25,10 @@ jobs:
           gradle-version: "8.7"
 
       - name: Generate Gradle Wrapper
-        run: gradle wrapper --gradle-version 8.7
+        run: |
+          mkdir -p /tmp/gw gradle/wrapper
+          (cd /tmp/gw && gradle wrapper --gradle-version 8.7)
+          cp -r /tmp/gw/gradle/wrapper/* gradle/wrapper/
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
