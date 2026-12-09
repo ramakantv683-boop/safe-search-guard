@@ -23,6 +23,8 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
+        env:
+          JAVA_OPTS: ""
         run: ./gradlew assembleDebug
 
       - name: Upload APK
