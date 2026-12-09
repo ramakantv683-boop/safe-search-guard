@@ -28,7 +28,33 @@ jobs:
         env:
           JAVA_OPTS: "-Xmx1536m"
           GRADLE_OPTS: "-Dorg.gradle.daemon=false -Xmx1536m"
-        run: gradle assembleDebug --no-daemon
+        run: |
+          cat << 'EOF' > /tmp/init.gradle
+          gradle.settingsEvaluated { settings ->
+            settings.pluginManagement.repositories {
+              google()
+              mavenCentral()
+              gradlePluginPortal()
+            }
+            settings.dependencyResolutionManagement.repositories {
+              google()
+              mavenCentral()
+            }
+          }
+          allprojects {
+            buildscript {
+              repositories {
+                google()
+                mavenCentral()
+              }
+            }
+            repositories {
+              google()
+              mavenCentral()
+            }
+          }
+          EOF
+          gradle assembleDebug --no-daemon --init-script /tmp/init.gradle
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
