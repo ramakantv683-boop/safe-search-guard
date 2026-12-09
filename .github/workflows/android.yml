@@ -24,21 +24,11 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Generate Gradle Wrapper
-        run: |
-          mkdir -p /tmp/gw gradle/wrapper
-          printf "rootProject.name = 'temp-wrapper'\n" > /tmp/gw/settings.gradle
-          (cd /tmp/gw && gradle wrapper --gradle-version 8.7 --no-daemon)
-          cp -r /tmp/gw/gradle/wrapper/* gradle/wrapper/
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
       - name: Build Debug APK
         env:
           JAVA_OPTS: "-Xmx1536m"
           GRADLE_OPTS: "-Dorg.gradle.daemon=false -Xmx1536m"
-        run: ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
