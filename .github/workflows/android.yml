@@ -27,7 +27,8 @@ jobs:
       - name: Generate Gradle Wrapper
         run: |
           mkdir -p /tmp/gw gradle/wrapper
-          (cd /tmp/gw && gradle wrapper --gradle-version 8.7)
+          printf "rootProject.name = 'temp-wrapper'\n" > /tmp/gw/settings.gradle
+          (cd /tmp/gw && gradle wrapper --gradle-version 8.7 --no-daemon)
           cp -r /tmp/gw/gradle/wrapper/* gradle/wrapper/
 
       - name: Grant execute permission for gradlew
